@@ -1,0 +1,28 @@
+tasks:
+  Tier1_He:
+    file: tier1_transport_He_tokenized.csv
+    col: He_Permeability_Barrer
+    target_goal: 50.0
+    tol: 0.3
+    sigma_tol: 0.3
+    unit: log10(Barrer)
+    is_log: true
+    kelvin: false
+  Tier2_Bandgap:
+    file: tier2_electronic_bandgap_tokenized.csv
+    col: Bandgap_Chain_eV
+    target_goal: 3.2
+    tol: 0.25
+    sigma_tol: 0.25
+    unit: eV
+    is_log: false
+    kelvin: false
+  Tier3_Tg:
+    file: tier3_thermal_Tg_tokenized.csv
+    col: Tg_K
+    target_goal: 150.0
+    tol: 15.0
+    sigma_tol: 15.0
+    unit: °C
+    is_log: false
+    kelvin: true

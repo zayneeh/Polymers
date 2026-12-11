@@ -1,0 +1,66 @@
+experiment:
+  name: noise_sweep_confirmation_v5
+  training_seeds:
+  - 42
+  sampling_seeds:
+  - 142
+  - 143
+  - 144
+  tiers:
+  - 1
+  - 2
+  - 3
+  representations:
+  - SMILES
+  - SMARTS
+  - BigSMILES
+  - PSMILES
+  - SELFIES
+paths:
+  data_dir: /content
+  persist_to_drive: true
+  extra_checkpoint_dirs: []
+  report_csv: null
+execution:
+  run_sweep: true
+  run_plots: true
+  checkpoint_only: false
+  quick_test: false
+model:
+  hidden_dim: 256
+  num_layers: 4
+  num_heads: 8
+  feedforward_dim: 1024
+  dropout: 0.1
+  max_sequence_length: 192
+  transformer_activation: gelu
+  conditioning_activation: silu
+training:
+  steps: 6000
+  batch_size: 64
+  learning_rate: 0.0003
+  weight_decay: 0.01
+  optimizer: adamw
+  scheduler: cosine_annealing
+  gradient_clip: 1.0
+  mixed_precision: true
+  time_budget_seconds: null
+  steps_per_run: null
+diffusion:
+  mask_profile: uniform
+  full_mask_probability: 0.15
+  unconditional_probability: 0.1
+sampling:
+  num_samples: 64
+  denoising_steps: 128
+  chunk_size: 32
+  temperature: 0.7
+  top_p: 0.92
+checkpoint:
+  save_every: 250
+  min_probe_step: null
+evaluation:
+  allow_truncated_last_row: false
+  selfies_at_valence_1: false
+  smarts_nh_repair: false
+  k_unique: 100
